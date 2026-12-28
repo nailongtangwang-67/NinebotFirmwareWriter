@@ -1,0 +1,21 @@
+# build outputs and local toolchains
+/build/
+/dist/
+/tools/
+/__pycache__/
+*.pyc
+
+# signing material: never commit
+/signing/
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+!keystore.properties.example
+
+# ide / os
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
