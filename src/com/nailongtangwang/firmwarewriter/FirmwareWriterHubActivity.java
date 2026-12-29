@@ -58,6 +58,9 @@ public final class FirmwareWriterHubActivity extends Activity {
         addEntry(content, "救砖：NinebotDebug 全车型原厂回退（内置 · 免 .bin）",
                 "已内置 15 车型方案：DIS 原厂 / 有包的 TFT 原厂 / F2z 110 兼容救砖；选择车型直接写，不需选择 .bin",
                 () -> startActivity(new Intent(this, RescueActivity.class)));
+        addEntry(content, "MZ3 30 闪骑 MCU 原厂回滚（内置 · 免 .bin）",
+                "Version 1811 · PN Z0JKB1926GFA0799 · board 2 trans_mode=2 · 仅 4LDB 闪骑 · 两次确认",
+                () -> startActivity(new Intent(this, McuStockActivity.class)));
 
         addSection(content, "自定义固件写入（需要导入 .bin）");
         addSection(content, "电机控制器 · MCU");

@@ -41,6 +41,10 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
+            android:name=".McuStockActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
             android:name=".BoardFirmwareActivity"
             android:exported="false"
             android:screenOrientation="portrait" />

@@ -26,8 +26,8 @@ DIST = ROOT / "dist"
 KEYSTORE = pathlib.Path(os.environ.get("XFW_KEYSTORE", str(ROOT / "signing" / "release.jks")))
 KEY_ALIAS = os.environ.get("XFW_KEY_ALIAS", "release")
 KEY_PASSWORD = os.environ.get("XFW_KEY_PASSWORD", "")
-VERSION_NAME = "1.2.2"
-VERSION_CODE = 104
+VERSION_NAME = "1.2.3"
+VERSION_CODE = 105
 APK_NAME = f"九号固件写入器_{VERSION_NAME}.apk"
 
 

@@ -6,7 +6,7 @@ Android BLE 固件写入工具（开发者测试版），面向九号电动车�
 > 写入未确认固件可能导致控制器变砖，甚至失去动力或安全功能。仅限本人车辆、封闭场地、可恢复的设备。
 > 每次写入都需要两次独立勾选确认。
 
-当前版本：**1.2.2 (104)**
+当前版本：**1.2.3 (105)**
 
 - 仓库：https://github.com/nailongtangwang-67/NinebotFirmwareWriter
 - 下载：https://github.com/nailongtangwang-67/NinebotFirmwareWriter/releases/latest
@@ -23,6 +23,10 @@ Android BLE 固件写入工具（开发者测试版），面向九号电动车�
   - 14 个 DIS 原厂/兼容回退文件（含 MZ3 30 原厂）
   - 6 个车型方案的 TFT 原厂文件
   - 18 个内置文件均按仓库 SHA-256 校验
+- **内置 MZ3 30 闪骑 MCU 原厂回滚**：`assets/mcu/MZ3_30_Flash_MCU_1811_Z0JKB1926GFA0799.bin`
+  （Version 1811，PN `Z0JKB1926GFA0799`，121,920B，SHA-256 `FE5A5083…4144`，checkCode `63623641`）
+  - `McuStockActivity` 专属页面；**仅允许 SN 前缀 4LDB（MZ3 30 闪骑）** 写入，4LDA 标准版会被门禁拒绝
+  - 两次勾选确认；board 2 / trans_mode=2；未经实车写入验证，**不适用于标准版**
 - **无灯效页面**：本 app 只做固件写入/原厂回退。
 
 ## 救砖边界
@@ -37,7 +41,7 @@ Android BLE 固件写入工具（开发者测试版），面向九号电动车�
 ```
 src/       Android Java 源码（BLE 会话、IAP 状态机、各写入页面）
 res/       图标、主题、颜色
-assets/    内置固件资产（dis / rescue）
+assets/    内置固件资产（dis / rescue / mcu）
 tests/     JVM 协议模拟测试（包含 DIS、TFT、MCU、ECU)
 docs/      ECU/VCU 协议取证等文档
 AndroidManifest.xml
@@ -80,6 +84,6 @@ python build_apk.py
 - RideCurrent：Apache License 2.0，见 `LICENSE-RideCurrent-Apache-2.0.txt`。
 - NinebotDebug：MIT，Copyright (c) 2026 ReaWork，见 `LICENSE-NinebotDebug-MIT.txt`。
 - 详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-- `assets/` 中的固件文件来源于 NinebotDebug，其权利属于原权利人，不属于本项目 MIT 许可；见 [FIRMWARE_ASSETS_NOTICE.md](FIRMWARE_ASSETS_NOTICE.md)。
+- `assets/rescue` 与 `assets/dis` 的固件文件来源于 NinebotDebug；`assets/mcu` 为官方 OTA 导出包。其权利属于原权利人，不属于本项目 MIT 许可；见 [FIRMWARE_ASSETS_NOTICE.md](FIRMWARE_ASSETS_NOTICE.md)。
 
 Ninebot 及相关商标属于其各自权利人；本项目与其无关联。
